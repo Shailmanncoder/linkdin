@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Page</title>
+  <style>
+    header {
+      display:flex; justify-content:space-between; align-items:center;
+      background:#fff; padding:10px 20px; border-bottom:1px solid #ddd;
+    }
+    .logo { font-size:24px; font-weight:bold; color:#0a66c2; }
+    .nav { display:flex; gap:20px; align-items:center; }
+    .nav a {
+      text-decoration:none; color:#333; font-size:16px;
+    }
+    .logout-btn {
+      background:red; color:white; border:none; padding:8px 16px;
+      border-radius:25px; cursor:pointer; font-size:14px;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  const user = localStorage.getItem("loggedInUser");
+  if (!user) {
+    window.location.href = "login.html"; // not logged in
+  }
+</script>
+
+<header>
+  <div class="logo">My App</div>
+  <div class="nav" id="auth-links"></div>
+</header>
+
+<main style="padding:20px;">
+  <h1>Welcome, <span id="userName"></span> 👋</h1>
+  <p>This is your main page (Books, Subjects, Games, etc will go here).</p>
+</main>
+
+<script>
+  const authLinks = document.getElementById("auth-links");
+  const loggedInUser = localStorage.getItem("loggedInUser");
+
+  if (loggedInUser) {
+    document.getElementById("userName").textContent = loggedInUser;
+    authLinks.innerHTML = `
+      <button class="logout-btn" onclick="logout()">🔴 Logout</button>
+    `;
+  } else {
+    authLinks.innerHTML = `
+      <a href="login.html">Sign in</a>
+      <a href="signup.html">Join now</a>
+    `;
+  }
+
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

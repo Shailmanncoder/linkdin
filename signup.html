@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <style>
+    body {
+      display:flex; justify-content:center; align-items:center;
+      height:100vh; background:#eef4fb; font-family:Arial; margin:0;
+    }
+    .box {
+      background:white; padding:30px; border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+      width:320px; text-align:center;
+    }
+    .box h2 { margin-bottom:20px; color:#0a66c2; }
+    input {
+      width:100%; padding:12px; margin:10px 0;
+      border:1px solid #ccc; border-radius:6px; font-size:14px;
+      outline:none; box-sizing:border-box;
+    }
+    input:focus {
+      border:1px solid #0a66c2;
+      box-shadow:0 0 5px rgba(10,102,194,0.5);
+    }
+    .password-box { position: relative; width:100%; }
+    .password-box input { padding-right: 45px; }
+    .toggle-eye {
+      position:absolute; top:50%; right:12px; transform:translateY(-50%);
+      width:20px; height:20px; cursor:pointer; opacity:0.6;
+    }
+    .toggle-eye:hover { opacity:1; }
+    button {
+      width:100%; padding:12px; background:#0a66c2; border:none;
+      color:white; font-size:16px; border-radius:6px; cursor:pointer;
+      margin-top:15px;
+    }
+    button:hover { background:#063970; }
+    .error { color:red; margin-top:10px; font-size:14px; }
+    .success { color:green; margin-top:10px; font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Sign Up</h2>
+    <input type="text" id="username" placeholder="Choose Username">
+
+    <div class="password-box">
+      <input type="password" id="password" placeholder="Choose Password">
+      <img src="https://img.icons8.com/ios-glyphs/30/000000/visible.png"
+           id="togglePassword" class="toggle-eye" alt="Show Password">
+    </div>
+
+    <button onclick="signup()">Sign Up</button>
+    <p id="msg" class="error"></p>
+    <p id="success" class="success"></p>
+
+    <p style="margin-top:15px;">Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+
+<script>
+  function signup() {
+    let users = JSON.parse(localStorage.getItem("users")) || {};
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const msg = document.getElementById("msg");
+    const success = document.getElementById("success");
+
+    msg.innerText = "";
+    success.innerText = "";
+
+    if (!username || !password) {
+      msg.innerText = "⚠️ Please fill all fields.";
+      return;
+    }
+
+    if (users[username]) {
+      msg.innerText = "❌ Username already exists!";
+      return;
+    }
+
+    users[username] = password;
+    localStorage.setItem("users", JSON.stringify(users));
+    success.innerText = "✅ Account created! Redirecting to login...";
+
+    setTimeout(() => { window.location.href = "login.html"; }, 1500);
+  }
+
+  const togglePassword = document.getElementById("togglePassword");
+  const passwordField = document.getElementById("password");
+
+  togglePassword.addEventListener("click", () => {
+    if (passwordField.type === "password") {
+      passwordField.type = "text";
+      togglePassword.src = "https://img.icons8.com/ios-glyphs/30/000000/invisible.png";
+    } else {
+      passwordField.type = "password";
+      togglePassword.src = "https://img.icons8.com/ios-glyphs/30/000000/visible.png";
+    }
+  });
+</script>
+</body>
+</html>
